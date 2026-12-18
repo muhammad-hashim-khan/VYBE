@@ -1,26 +1,19 @@
 {
-  "name": "vybe-temp",
-  "version": "0.1.0",
+  "name": "vybe-monorepo",
   "private": true,
+  "packageManager": "pnpm@9.15.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.2",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "turbo run dev",
+    "dev:web": "pnpm --filter @vybe/web dev",
+    "dev:mobile": "pnpm --filter @vybe/mobile start",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.2",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "prettier": "^3.4.2",
+    "turbo": "^2.4.4",
+    "typescript": "^5.7.3"
   }
 }

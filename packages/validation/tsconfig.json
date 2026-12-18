@@ -1,0 +1,4 @@
+{
+  "extends": "@vybe/config/tsconfig.base.json",
+  "include": ["src"]
+}
