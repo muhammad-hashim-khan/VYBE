@@ -1,23 +1,21 @@
 # VYBE — A Responsible Social Media Platform
 
-Monorepo for **VYBE** supporting Web (`apps/web`), Android & iOS (`apps/mobile`), and shared TypeScript packages (`packages/*`).
+**Your Feed. Your Choice. Your VYBE.**
 
-## Prerequisites
+Standalone Next.js (App Router, TypeScript, Tailwind CSS) application.
 
-- **Node.js** >= 20
-- **pnpm** >= 9 (`npm install -g pnpm`)
-
-## Setup
+## Getting Started
 
 ```bash
-pnpm install
+npm install
+npm run dev
 ```
 
-## Development Commands
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- **Run all apps:** `pnpm dev`
-- **Run Web (Next.js) only:** `pnpm dev:web`
-- **Run Mobile (Expo) only:** `pnpm dev:mobile`
-- **Typecheck all workspaces:** `pnpm typecheck`
-- **Lint all workspaces:** `pnpm lint`
-- **Build all workspaces:** `pnpm build`
+## Scripts
+
+- `npm run dev` — Start development server
+- `npm run build` — Production build
+- `npm run typecheck` — Run TypeScript compiler checks
+- `npm run lint` — Run ESLint

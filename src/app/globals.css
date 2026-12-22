@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vybe-bg: #050507;
+  --color-vybe-charcoal: #0b0c10;
+  --color-vybe-graphite: #14161f;
+  --color-vybe-violet: #7c3aed;
+  --color-vybe-blue: #3b82f6;
+  --color-vybe-cyan: #06b6d4;
+  --color-vybe-text: #f5f6fa;
+  --color-vybe-muted: #a1a6b8;
+}
+
+:root {
+  --vybe-bg: #050507;
+  --vybe-surface: #0b0c10;
+  --vybe-text: #f5f6fa;
+  --vybe-accent: #7c3aed;
+  --vybe-font-scale: 1;
+}
+
+html.light {
+  --vybe-bg: #fafafc;
+  --vybe-surface: #ffffff;
+  --vybe-text: #0b0c10;
+}
+
+html[data-accent="violet"] { --vybe-accent: #7c3aed; }
+html[data-accent="blue"] { --vybe-accent: #3b82f6; }
+html[data-accent="cyan"] { --vybe-accent: #06b6d4; }
+html[data-accent="pink"] { --vybe-accent: #ec4899; }
+html[data-accent="green"] { --vybe-accent: #10b981; }
+
+html[data-font-scale="small"] { font-size: 14px; }
+html[data-font-scale="normal"] { font-size: 16px; }
+html[data-font-scale="large"] { font-size: 18px; }
+html[data-font-scale="xlarge"] { font-size: 20px; }
+
+html.high-contrast body {
+  filter: contrast(1.12);
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--vybe-bg);
+  color: var(--vybe-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

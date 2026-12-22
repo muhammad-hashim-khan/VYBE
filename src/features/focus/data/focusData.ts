@@ -1,0 +1,237 @@
+import type { FeedPost } from '@/types/vybe';
+
+export type FocusModeId = 'explore' | 'learn' | 'create' | 'connect';
+
+export interface FocusModeMeta {
+  id: FocusModeId;
+  title: string;
+  description: string;
+  purpose: string;
+  gradient: string;
+  accentText: string;
+}
+
+export const FOCUS_MODES: FocusModeMeta[] = [
+  {
+    id: 'explore',
+    title: 'Explore',
+    description: "Discover what's happening around your interests.",
+    purpose: 'Discover new content, creators, topics and trending discussions.',
+    gradient: 'from-violet-600/35 via-[#14161F] to-blue-600/25',
+    accentText: 'text-violet-300',
+  },
+  {
+    id: 'learn',
+    title: 'Learn',
+    description: 'Expand your knowledge and learn something new.',
+    purpose: 'Educational content, tutorials, technology, science and knowledge sharing.',
+    gradient: 'from-blue-600/35 via-[#14161F] to-cyan-600/25',
+    accentText: 'text-blue-300',
+  },
+  {
+    id: 'create',
+    title: 'Create',
+    description: 'Express your ideas and share your creativity.',
+    purpose: 'Creative content, photography, design, video and music.',
+    gradient: 'from-fuchsia-600/35 via-[#14161F] to-violet-600/25',
+    accentText: 'text-fuchsia-300',
+  },
+  {
+    id: 'connect',
+    title: 'Connect',
+    description: 'Build meaningful connections and communities.',
+    purpose: 'Communities, discussions, networking and social connections.',
+    gradient: 'from-emerald-600/30 via-[#14161F] to-cyan-600/25',
+    accentText: 'text-emerald-300',
+  },
+];
+
+export const INTERESTS_BY_MODE: Record<FocusModeId, string[]> = {
+  explore: [
+    'Technology',
+    'Gaming',
+    'Entertainment',
+    'Sports',
+    'Lifestyle',
+    'Business',
+    'Science',
+    'Photography',
+    'Travel',
+    'Fashion',
+    'Environment',
+    'Current Affairs',
+  ],
+  learn: [
+    'Programming',
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Cybersecurity',
+    'Web Development',
+    'Mobile Development',
+    'Engineering',
+    'Mathematics',
+    'Science',
+    'Entrepreneurship',
+    'Business',
+    'Personal Development',
+  ],
+  create: [
+    'Graphic Design',
+    'UI/UX Design',
+    'Photography',
+    'Video Editing',
+    'Filmmaking',
+    'Music',
+    'Animation',
+    'Illustration',
+    'Writing',
+    'Content Creation',
+    'Digital Art',
+    'Storytelling',
+  ],
+  connect: [
+    'Technology Communities',
+    'Professional Networking',
+    'Gaming Communities',
+    'Startup Communities',
+    'Student Communities',
+    'Creative Communities',
+    'Career Networking',
+    'Entrepreneurship',
+    'Developer Communities',
+    'Education Communities',
+    'Design Communities',
+    'General Discussions',
+  ],
+};
+
+export const FOCUS_MODE_POSTS: Record<FocusModeId, FeedPost[]> = {
+  explore: [
+    {
+      id: 'exp_1',
+      authorName: 'Tech Digest',
+      authorHandle: 'tech_digest',
+      timestamp: '15m ago',
+      category: 'For You',
+      contentType: 'text',
+      contextLabel: 'Explore Mode • Trending in Technology',
+      text: 'Solid-state battery prototypes hit 40% faster charge cycles in 2026 lab trials, opening new possibilities for lightweight electric transit.',
+      likeCount: 128,
+      commentCount: 1,
+    },
+    {
+      id: 'exp_2',
+      authorName: 'Nadia Chen',
+      authorHandle: 'nadia_lens',
+      timestamp: '1h ago',
+      category: 'Following',
+      contentType: 'image',
+      contextLabel: 'Explore Mode • Photography',
+      text: 'Early morning mist over the harbor — shot on 35mm.',
+      media: [
+        {
+          id: 'm_exp_2',
+          type: 'image',
+          label: 'Harbor Mist (35mm)',
+          aspectRatio: '16/9',
+          gradient: 'from-cyan-900/40 via-[#14161F] to-blue-900/40',
+        },
+      ],
+      likeCount: 204,
+      commentCount: 0,
+    },
+  ],
+  learn: [
+    {
+      id: 'lrn_1',
+      authorName: 'Dr. Aria Patel',
+      authorHandle: 'aria_ai',
+      timestamp: '20m ago',
+      category: 'Wellness',
+      contentType: 'text',
+      contextLabel: 'Learn Mode • Artificial Intelligence',
+      text: 'Understanding attention mechanisms in 3 minutes: why context windows matter more than raw parameter count for reasoning tasks.',
+      likeCount: 312,
+      commentCount: 2,
+    },
+    {
+      id: 'lrn_2',
+      authorName: 'Omar K.',
+      authorHandle: 'dev_omar',
+      timestamp: '2h ago',
+      category: 'For You',
+      contentType: 'text',
+      contextLabel: 'Learn Mode • Cybersecurity & Web Development',
+      text: 'Checklist for zero-trust frontend architecture: never expose service-role keys, validate at the boundary, and use strict CSP headers.',
+      likeCount: 175,
+      commentCount: 1,
+    },
+  ],
+  create: [
+    {
+      id: 'crt_1',
+      authorName: 'Sara V.',
+      authorHandle: 'sara_audio',
+      timestamp: '25m ago',
+      category: 'Creative',
+      contentType: 'music',
+      contextLabel: 'Create Mode • Music & Sound',
+      text: 'Released a new ambient stem pack for short-film creators. Consent-based remixes are enabled.',
+      audio: {
+        title: 'Glass Horizon (Open Stem)',
+        artist: 'Sara V.',
+        duration: '1:45',
+        attribution: 'CC-BY 4.0 • Local Demo Audio',
+      },
+      likeCount: 240,
+      commentCount: 1,
+    },
+    {
+      id: 'crt_2',
+      authorName: 'Leo M.',
+      authorHandle: 'leo_design',
+      timestamp: '1h ago',
+      category: 'Creative',
+      contentType: 'image',
+      contextLabel: 'Create Mode • UI/UX Design',
+      text: 'Exploring subtle glassmorphism on #050507 surfaces without sacrificing WCAG AA contrast.',
+      media: [
+        {
+          id: 'm_crt_2',
+          type: 'image',
+          label: 'Dark Glass UI Study (1:1)',
+          aspectRatio: '1/1',
+          gradient: 'from-fuchsia-900/40 via-[#14161F] to-violet-900/40',
+        },
+      ],
+      likeCount: 164,
+      commentCount: 0,
+    },
+  ],
+  connect: [
+    {
+      id: 'con_1',
+      authorName: 'Ethical Creators',
+      authorHandle: 'ethical_creators',
+      timestamp: '30m ago',
+      category: 'For You',
+      contentType: 'text',
+      contextLabel: 'Connect Mode • Creative Communities',
+      text: 'Weekly thread: introduce what you are building this week and find collaborators who share your values.',
+      likeCount: 92,
+      commentCount: 3,
+    },
+    {
+      id: 'con_2',
+      authorName: 'Kofi A.',
+      authorHandle: 'kofi_motion',
+      timestamp: '3h ago',
+      category: 'Following',
+      contentType: 'text',
+      contextLabel: 'Connect Mode • Developer Communities',
+      text: 'Hosting an open design-engineering critique session this Friday. Drop your prototypes below!',
+      likeCount: 118,
+      commentCount: 2,
+    },
+  ],
+};
