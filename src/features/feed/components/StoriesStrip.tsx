@@ -135,7 +135,7 @@ export function StoriesStrip() {
               type="button"
               onClick={() => {
                 if (story.isSelf) {
-                  router.push('/create');
+                  router.push('/create/story');
                   return;
                 }
                 const idx = viewableStories.findIndex((s) => s.id === story.id);

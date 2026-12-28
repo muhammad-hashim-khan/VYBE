@@ -544,6 +544,10 @@ export default function SettingsDashboardPage() {
                     router.push('/settings/interests');
                   } else if (cat.id === 'Notifications') {
                     router.push('/settings/notifications');
+                  } else if (cat.id === 'Accessibility') {
+                    router.push('/settings/accessibility');
+                  } else if (cat.id === 'Contact Support') {
+                    router.push('/support/contact');
                   } else {
                     setActiveTab(cat.id);
                   }
@@ -1237,6 +1241,10 @@ export default function SettingsDashboardPage() {
                         router.push('/settings/interests');
                       } else if (item.id === 'Notifications') {
                         router.push('/settings/notifications');
+                      } else if (item.id === 'Accessibility') {
+                        router.push('/settings/accessibility');
+                      } else if (item.id === 'Contact Support') {
+                        router.push('/support/contact');
                       } else {
                         setActiveTab(item.id);
                       }
