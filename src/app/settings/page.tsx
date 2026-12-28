@@ -118,19 +118,12 @@ const SETTINGS_CATEGORIES: SettingsCategory[] = [
   { id: 'Account Centre', label: 'Account Centre', group: 'Core', icon: User, summary: 'Manage your Vybeofficial profile, handle, bio, and connected identity.' },
   { id: 'Privacy & Audience', label: 'Privacy & Audience', group: 'Privacy & Safety', icon: Eye, summary: 'Control who can comment, mention, tag, and remix your work.' },
   { id: 'Security', label: 'Security', group: 'Privacy & Safety', icon: Shield, summary: 'Two-factor authentication, passkeys, and active device sessions.' },
-  { id: 'Focus & Wellbeing', label: 'Focus & Wellbeing', group: 'Core', icon: Sparkles, summary: 'Daily mindful goal, active mode, streaks, and breathing resets.' },
   { id: 'Interests', label: 'Interests', group: 'Experience', icon: Compass, summary: 'Curate the topics that shape your Explore & Discovery feeds.' },
   { id: 'StoryForge', label: 'StoryForge', group: 'Experience', icon: Film, summary: 'Consent metadata, provenance watermarks, and studio export defaults.' },
-  { id: 'Communities', label: 'Communities', group: 'Experience', icon: Users, summary: 'Manage joined circles, creator badges, and moderation tools.' },
   { id: 'Notifications', label: 'Notifications', group: 'Experience', icon: Bell, summary: 'Quiet hours, digest cadence, and high-signal priority alerts.' },
   { id: 'Content & Feed', label: 'Content & Feed', group: 'Experience', icon: SlidersHorizontal, summary: 'Chronological defaults, slow-media pacing, and ranking transparency.' },
-  { id: 'Appearance', label: 'Appearance', group: 'Experience', icon: Palette, summary: 'Accent aura, obsidian glass intensity, and dot-grid texture.' },
   { id: 'Accessibility', label: 'Accessibility', group: 'Experience', icon: Accessibility, summary: 'Reduced motion, contrast calibration, and keyboard focus rings.' },
   { id: 'Language & Region', label: 'Language & Region', group: 'Experience', icon: Globe, summary: 'Display language, regional date formats, and local time zone.' },
-  { id: 'Restrictions & Safety', label: 'Restrictions & Safety', group: 'Privacy & Safety', icon: Lock, summary: 'Muted keywords, restricted accounts, and interaction guardrails.' },
-  { id: 'Connected Apps', label: 'Connected Apps', group: 'Core', icon: Link2, summary: 'Authorized OAuth integrations, Figma, GitHub, and developer tokens.' },
-  { id: 'Data & History', label: 'Data & History', group: 'Core', icon: Database, summary: 'Download your VYBE archive or clear local search telemetry.' },
-  { id: 'Help Centre', label: 'Help Centre', group: 'Support', icon: HelpCircle, summary: 'Guides on ethical creation, provenance, and mindful feeds.' },
   { id: 'Contact Support', label: 'Contact Support', group: 'Support', icon: LifeBuoy, summary: 'Direct channel to VYBE Trust & Safety specialists.' },
 ];
 
@@ -541,7 +534,17 @@ export default function SettingsDashboardPage() {
               <button
                 key={cat.id}
                 onClick={() => {
-                  setActiveTab(cat.id);
+                  if (cat.id === 'Account Centre') {
+                    router.push('/settings/account');
+                  } else if (cat.id === 'Privacy & Audience') {
+                    router.push('/settings/privacy');
+                  } else if (cat.id === 'Security') {
+                    router.push('/settings/security');
+                  } else if (cat.id === 'Interests') {
+                    router.push('/settings/interests');
+                  } else {
+                    setActiveTab(cat.id);
+                  }
                   if (!sidebarPinned) setSidebarOpen(false);
                 }}
                 className={`relative w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium transition-all text-left ${
@@ -627,7 +630,7 @@ export default function SettingsDashboardPage() {
             </button>
 
             <button
-              onClick={() => setActiveTab('Account Centre')}
+              onClick={() => router.push('/settings/account')}
               className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] transition-all shrink-0"
             >
               <div
@@ -712,7 +715,7 @@ export default function SettingsDashboardPage() {
                   </div>
 
                   <button
-                    onClick={() => setActiveTab('Account Centre')}
+                    onClick={() => router.push('/settings/account')}
                     className="self-start sm:self-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all hover:brightness-110 shrink-0"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
@@ -896,7 +899,7 @@ export default function SettingsDashboardPage() {
                     <h3 className="font-semibold text-sm text-white">Privacy &amp; Interactions</h3>
                   </div>
                   <button
-                    onClick={() => setActiveTab('Privacy & Audience')}
+                    onClick={() => router.push('/settings/privacy')}
                     className="text-xs text-zinc-400 hover:text-white flex items-center gap-1"
                   >
                     <span>Advanced</span>
@@ -1222,7 +1225,17 @@ export default function SettingsDashboardPage() {
                   <button
                     key={item.id}
                     onClick={() => {
-                      setActiveTab(item.id);
+                      if (item.id === 'Account Centre') {
+                        router.push('/settings/account');
+                      } else if (item.id === 'Privacy & Audience') {
+                        router.push('/settings/privacy');
+                      } else if (item.id === 'Security') {
+                        router.push('/settings/security');
+                      } else if (item.id === 'Interests') {
+                        router.push('/settings/interests');
+                      } else {
+                        setActiveTab(item.id);
+                      }
                       setCmdOpen(false);
                     }}
                     className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.06] text-left transition-colors"

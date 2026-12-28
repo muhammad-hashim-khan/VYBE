@@ -1,11 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Clock, Sparkles, TrendingUp, Users } from 'lucide-react';
+import { Clock, Sparkles, Users } from 'lucide-react';
 import {
   RECOMMENDED_COMMUNITIES,
   SUGGESTED_PEOPLE,
-  TRENDING_TOPICS,
   useFeedStore,
 } from '@/stores/useFeedStore';
 import { Button } from '@/components/ui/Button';
@@ -52,21 +51,6 @@ export function RightSidebar() {
               </div>
             );
           })}
-        </div>
-      </Card>
-
-      <Card className="space-y-3 p-4">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <TrendingUp className="h-4 w-4 text-blue-400" />
-          <span>Trending Topics</span>
-        </div>
-        <div className="space-y-2">
-          {TRENDING_TOPICS.map((t) => (
-            <div key={t.id} className="flex items-center justify-between text-xs">
-              <span className="font-medium text-zinc-200">{t.tag}</span>
-              <span className="text-zinc-500">{t.count}</span>
-            </div>
-          ))}
         </div>
       </Card>
 
