@@ -730,6 +730,8 @@ export default function SecuritySettingsPage() {
                     router.push('/settings/privacy');
                   } else if (cat.id === 'Interests') {
                     router.push('/settings/interests');
+                  } else if (cat.id === 'Notifications') {
+                    router.push('/settings/notifications');
                   } else if (cat.id !== 'Security') {
                     router.push('/settings');
                   }

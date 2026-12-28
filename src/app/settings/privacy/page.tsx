@@ -616,6 +616,8 @@ export default function PrivacySettingsPage() {
                     router.push('/settings/security');
                   } else if (cat.id === 'Interests') {
                     router.push('/settings/interests');
+                  } else if (cat.id === 'Notifications') {
+                    router.push('/settings/notifications');
                   } else if (cat.id !== 'Privacy & Audience') {
                     router.push('/settings');
                   }

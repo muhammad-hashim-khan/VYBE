@@ -542,6 +542,8 @@ export default function SettingsDashboardPage() {
                     router.push('/settings/security');
                   } else if (cat.id === 'Interests') {
                     router.push('/settings/interests');
+                  } else if (cat.id === 'Notifications') {
+                    router.push('/settings/notifications');
                   } else {
                     setActiveTab(cat.id);
                   }
@@ -1233,6 +1235,8 @@ export default function SettingsDashboardPage() {
                         router.push('/settings/security');
                       } else if (item.id === 'Interests') {
                         router.push('/settings/interests');
+                      } else if (item.id === 'Notifications') {
+                        router.push('/settings/notifications');
                       } else {
                         setActiveTab(item.id);
                       }
